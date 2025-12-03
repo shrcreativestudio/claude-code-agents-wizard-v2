@@ -28,6 +28,35 @@ This is a **custom Claude Code orchestration system** that transforms how you bu
 1. **Claude Code CLI** installed ([get it here](https://docs.claude.com/en/docs/claude-code))
 2. **Node.js** (for Playwright MCP)
 
+#### Setting up Node.js for Claude Code
+
+**Important**: Claude Code sessions don't have `nvm` or Node.js in PATH by default. You'll need to set this up before using the system.
+
+**Option 1: Run at the start of each session**
+```bash
+export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```
+
+**Option 2: Document it globally** (recommended)
+
+Add this to your global `~/.claude/CLAUDE.md` file so it's documented for all sessions:
+
+```markdown
+## PATH Fixes for Claude Code Sessions
+
+If Node.js isn't found, run:
+
+```bash
+export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```
+```
+
+After setting up Node.js, verify it's available:
+```bash
+node --version
+npm --version
+```
+
 ### Installation
 
 ```bash
